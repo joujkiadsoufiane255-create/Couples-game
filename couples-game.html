@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ليلة لا تُنسى 🌹</title>
+<link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #c8405a;
+    --deep: #1a0a12;
+    --wine: #6b1a2e;
+    --gold: #d4a843;
+    --blush: #f2c4ce;
+    --cream: #fdf0f3;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--deep);
+    font-family: 'Scheherazade New', serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Watermarks */
+  .wm {
+    position: fixed; pointer-events: none; opacity: 0.04;
+    font-size: 120px; z-index: 0;
+    animation: floatWm 12s ease-in-out infinite; user-select: none;
+  }
+  .wm:nth-child(1){top:-40px;left:-30px;animation-delay:0s}
+  .wm:nth-child(2){top:30%;right:-20px;animation-delay:3s;font-size:80px}
+  .wm:nth-child(3){bottom:10%;left:10%;animation-delay:6s;font-size:100px}
+  .wm:nth-child(4){top:60%;right:15%;animation-delay:1.5s;font-size:60px}
+  @keyframes floatWm{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-20px) rotate(5deg)}}
+
+  /* Hearts bg */
+  .hearts-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .heart-p{position:absolute;bottom:-50px;font-size:1.2rem;opacity:0;animation:riseHeart linear infinite}
+  @keyframes riseHeart{0%{transform:translateY(0) scale(.5);opacity:.6}100%{transform:translateY(-110vh) scale(1.2);opacity:0}}
+
+  #app {
+    position:relative;z-index:2;
+    max-width:480px;margin:0 auto;
+    min-height:100vh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:20px;
+  }
+
+  .screen{display:none;width:100%;text-align:center;animation:fadeIn .7s ease}
+  .screen.active{display:flex;flex-direction:column;align-items:center}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+  /* Intro */
+  .intro-logo{font-size:72px;margin-bottom:10px;animation:pulseLogo 2s ease-in-out infinite}
+  @keyframes pulseLogo{0%,100%{transform:scale(1);filter:drop-shadow(0 0 10px #c8405a88)}50%{transform:scale(1.08);filter:drop-shadow(0 0 25px #c8405acc)}}
+  .intro-title{font-family:'Playfair Display',serif;font-size:2.4rem;font-style:italic;color:var(--gold);text-shadow:0 0 30px #d4a84366;margin-bottom:8px}
+  .intro-sub{color:var(--blush);font-size:1.1rem;margin-bottom:32px;opacity:.85}
+
+  /* Card */
+  .card{
+    background:linear-gradient(145deg,#2a0d1a,#1f0915);
+    border:1px solid #6b1a2e88;border-radius:24px;
+    padding:28px 24px;width:100%;
+    box-shadow:0 8px 40px #00000088,inset 0 1px 0 #c8405a22;
+    margin-bottom:24px;position:relative;overflow:hidden;
+  }
+  .card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--rose),var(--gold),var(--rose),transparent)}
+
+  /* Rules */
+  .rules-title{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--gold);margin-bottom:20px}
+  .rule-item{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px;text-align:right}
+  .rule-icon{font-size:1.4rem;flex-shrink:0;margin-top:2px}
+  .rule-text{color:var(--cream);font-size:1.05rem;line-height:1.7;opacity:.9}
+
+  /* Buttons */
+  .btn{padding:16px 40px;border:none;border-radius:50px;font-family:'Scheherazade New',serif;font-size:1.2rem;cursor:pointer;transition:all .3s ease;position:relative;overflow:hidden;letter-spacing:.5px}
+  .btn::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at center,rgba(255,255,255,.15),transparent 70%);opacity:0;transition:opacity .3s}
+  .btn:hover::after{opacity:1}
+  .btn:active{transform:scale(.97)}
+  .btn-primary{background:linear-gradient(135deg,var(--rose),var(--wine));color:white;box-shadow:0 4px 20px #c8405a55}
+  .btn-primary:hover{box-shadow:0 6px 30px #c8405a88;transform:translateY(-2px)}
+  .btn-gold{background:linear-gradient(135deg,#d4a843,#9e7020);color:#1a0a12;font-weight:700;box-shadow:0 4px 20px #d4a84344}
+  .btn-gold:hover{box-shadow:0 6px 30px #d4a84366;transform:translateY(-2px)}
+  .btn-ghost{background:transparent;border:1px solid #c8405a66;color:var(--blush);font-size:1rem;padding:10px 24px}
+  .btn-ghost:hover{border-color:var(--rose);color:white}
+
+  /* Category */
+  .cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-bottom:24px}
+  .cat-btn{background:linear-gradient(145deg,#2a0d1a,#1f0915);border:2px solid transparent;border-radius:16px;padding:18px 10px;cursor:pointer;transition:all .3s;color:var(--blush);font-family:'Scheherazade New',serif;font-size:1rem}
+  .cat-btn .cat-emoji{font-size:2rem;display:block;margin-bottom:6px}
+  .cat-btn.selected{border-color:var(--rose);background:linear-gradient(145deg,#3d1020,#2a0d1a);color:white;box-shadow:0 0 20px #c8405a44}
+  .cat-btn:hover{border-color:#c8405a88}
+
+  /* Game */
+  .turn-badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#2a0d1a,#1f0915);border:1px solid #c8405a55;border-radius:50px;padding:8px 20px;color:var(--blush);font-size:.95rem;margin-bottom:20px}
+  .q-type-badge{display:inline-block;padding:5px 16px;border-radius:20px;font-size:.85rem;margin-bottom:16px;letter-spacing:.5px}
+  .type-dare{background:#c8405a33;color:#f08090;border:1px solid #c8405a55}
+  .type-truth{background:#d4a84333;color:#f0d080;border:1px solid #d4a84355}
+  .type-hot{background:#8b1a4a33;color:#f090c0;border:1px solid #8b1a4a55}
+  .type-romantic{background:#6b1a2e33;color:#f2c4ce;border:1px solid #6b1a2e55}
+
+  .question-card{
+    background:linear-gradient(145deg,#2a0d1a,#1f0915);
+    border:1px solid #6b1a2e88;border-radius:24px;
+    padding:36px 28px;width:100%;min-height:200px;
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:20px;position:relative;overflow:hidden;
+    box-shadow:0 8px 40px #00000088,inset 0 1px 0 #c8405a22;
+    flex-direction:column;gap:16px;
+  }
+  .question-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--rose),var(--gold),var(--rose),transparent)}
+  .question-text{color:white;font-size:1.3rem;line-height:1.9;text-align:center;transition:opacity .4s}
+
+  /* Loading animation */
+  .loading-dots{display:flex;gap:8px;justify-content:center;align-items:center}
+  .loading-dots span{width:10px;height:10px;border-radius:50%;background:var(--rose);animation:dotBounce 1.2s ease-in-out infinite}
+  .loading-dots span:nth-child(2){animation-delay:.2s;background:var(--gold)}
+  .loading-dots span:nth-child(3){animation-delay:.4s;background:var(--blush)}
+  @keyframes dotBounce{0%,80%,100%{transform:scale(0);opacity:.3}40%{transform:scale(1);opacity:1}}
+
+  .actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+  .skip-info{color:#c8405a99;font-size:.9rem;margin-bottom:20px}
+  .skip-hearts{color:var(--rose);letter-spacing:4px}
+  .progress-bar{width:100%;height:4px;background:#2a0d1a;border-radius:2px;overflow:hidden;margin-bottom:20px}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--rose),var(--gold));border-radius:2px;transition:width .5s ease}
+  .score-area{display:flex;gap:16px;margin-bottom:24px;justify-content:center}
+  .score-box{background:#2a0d1a;border:1px solid #6b1a2e66;border-radius:12px;padding:10px 20px;text-align:center}
+  .score-label{color:var(--blush);font-size:.8rem;opacity:.7}
+  .score-val{color:var(--gold);font-size:1.4rem;font-family:'Playfair Display',serif}
+
+  /* End */
+  .end-emoji{font-size:80px;margin-bottom:16px;animation:pulseLogo 2s ease-in-out infinite}
+  .end-title{font-family:'Playfair Display',serif;font-size:2rem;color:var(--gold);margin-bottom:8px}
+  .end-sub{color:var(--blush);font-size:1.1rem;margin-bottom:28px;opacity:.85}
+  .divider{width:60%;height:1px;background:linear-gradient(90deg,transparent,#c8405a66,transparent);margin:20px auto}
+  .section-label{color:var(--gold);font-size:.8rem;letter-spacing:2px;text-transform:uppercase;opacity:.7;margin-bottom:12px}
+
+  /* AI badge */
+  .ai-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#1a0a12,#2a0d1a);border:1px solid #d4a84344;border-radius:20px;padding:5px 14px;color:#d4a843;font-size:.8rem;margin-bottom:16px}
+
+  /* Question counter */
+  .q-counter{color:#c8405a66;font-size:.85rem;margin-bottom:12px}
+
+  /* Toast */
+  .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--rose),var(--wine));color:white;padding:12px 24px;border-radius:50px;font-size:1rem;z-index:999;opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap}
+  .toast.show{opacity:1}
+
+  @media(max-width:360px){.intro-title{font-size:1.9rem}.question-text{font-size:1.1rem}}
+</style>
+</head>
+<body>
+
+<div class="wm">🌹</div>
+<div class="wm">💋</div>
+<div class="wm">🕯️</div>
+<div class="wm">🥂</div>
+<div class="hearts-bg" id="heartsBg"></div>
+
+<div id="app">
+
+  <!-- ══ SCREEN 1: INTRO ══ -->
+  <div class="screen active" id="s-intro">
+    <div class="intro-logo">🌹</div>
+    <div class="intro-title">ليلة لا تُنسى</div>
+    <div class="intro-sub">لعبة الحبيبين الجريئة ✨</div>
+    <div class="ai-badge">✨ مدعوم بالذكاء الاصطناعي — أسئلة لانهائية</div>
+
+    <div class="card">
+      <div class="rules-title">📜 قوانين اللعبة</div>
+      <div class="rule-item">
+        <span class="rule-icon">⏭️</span>
+        <span class="rule-text">يُمكن لكل لاعب تخطي السؤال <strong style="color:var(--gold)">مرتين فقط</strong> طوال اللعبة — استخدمها بحكمة!</span>
+      </div>
+      <div class="rule-item">
+        <span class="rule-icon">💯</span>
+        <span class="rule-text">من يرفض السؤال بدون تخطٍّ، يُعطي شريكه <strong style="color:var(--gold)">نقطة</strong>.</span>
+      </div>
+      <div class="rule-item">
+        <span class="rule-icon">🎯</span>
+        <span class="rule-text">الأسئلة بالتناوب — مرة أنت، مرة حبيبك/حبيبتك.</span>
+      </div>
+      <div class="rule-item">
+        <span class="rule-icon">🔒</span>
+        <span class="rule-text">ما يُقال في اللعبة <strong style="color:var(--gold)">يبقى بينكما</strong> — الصدق شرط!</span>
+      </div>
+      <div class="rule-item">
+        <span class="rule-icon">🤖</span>
+        <span class="rule-text">الذكاء الاصطناعي يولّد أسئلة <strong style="color:var(--gold)">جديدة ومختلفة</strong> في كل جلسة — لا تكرار أبداً!</span>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="goToSetup()">نبدأ اللعبة 🌹</button>
+  </div>
+
+  <!-- ══ SCREEN 2: SETUP ══ -->
+  <div class="screen" id="s-setup">
+    <div class="intro-logo" style="font-size:50px;margin-bottom:12px">🕯️</div>
+    <div class="intro-title" style="font-size:1.8rem;margin-bottom:6px">اختارو الأجواء</div>
+    <div class="intro-sub" style="margin-bottom:24px">حددو نوع الأسئلة اللي تبغوها الليلة</div>
+
+    <div class="cat-grid">
+      <button class="cat-btn selected" id="cat-romantic" onclick="toggleCat('romantic')">
+        <span class="cat-emoji">💕</span>رومانسية
+      </button>
+      <button class="cat-btn selected" id="cat-bold" onclick="toggleCat('bold')">
+        <span class="cat-emoji">🔥</span>جريئة
+      </button>
+      <button class="cat-btn selected" id="cat-truth" onclick="toggleCat('truth')">
+        <span class="cat-emoji">💬</span>اعترافات
+      </button>
+      <button class="cat-btn selected" id="cat-hot" onclick="toggleCat('hot')">
+        <span class="cat-emoji">🌶️</span>ساخنة
+      </button>
+    </div>
+
+    <div style="margin-bottom:20px;text-align:center">
+      <div class="section-label">عدد الأسئلة لكل لاعب</div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:20px">
+        <button class="btn btn-ghost" onclick="changeRounds(-1)" style="width:44px;height:44px;padding:0;font-size:1.4rem">−</button>
+        <span id="roundsDisplay" style="color:var(--gold);font-size:2rem;font-family:'Playfair Display',serif;min-width:40px;text-align:center">5</span>
+        <button class="btn btn-ghost" onclick="changeRounds(1)" style="width:44px;height:44px;padding:0;font-size:1.4rem">+</button>
+      </div>
+    </div>
+
+    <button class="btn btn-gold" id="startBtn" onclick="startGame()" style="margin-bottom:16px">يلا نشعلوها 🔥</button>
+    <button class="btn btn-ghost" onclick="goTo('s-intro')">رجوع</button>
+  </div>
+
+  <!-- ══ SCREEN 3: LOADING ══ -->
+  <div class="screen" id="s-loading">
+    <div class="intro-logo" style="font-size:60px;margin-bottom:20px">✨</div>
+    <div class="intro-title" style="font-size:1.6rem;margin-bottom:12px">يتحضر الذكاء الاصطناعي...</div>
+    <div class="intro-sub" style="margin-bottom:32px">بيولّد لكم أسئلة حصرية الليلة 🌙</div>
+    <div class="loading-dots"><span></span><span></span><span></span></div>
+    <div style="color:#c8405a66;font-size:.9rem;margin-top:20px" id="loadingStatus">جاري التحضير...</div>
+  </div>
+
+  <!-- ══ SCREEN 4: GAME ══ -->
+  <div class="screen" id="s-game">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div class="turn-badge">
+      <span id="turnEmoji">💋</span>
+      <span id="turnLabel">دور اللاعب 1</span>
+    </div>
+
+    <div class="score-area">
+      <div class="score-box">
+        <div class="score-label">💑 هو</div>
+        <div class="score-val" id="score1">0</div>
+      </div>
+      <div class="score-box">
+        <div class="score-label">💑 هي</div>
+        <div class="score-val" id="score2">0</div>
+      </div>
+    </div>
+
+    <div class="q-counter" id="qCounter">سؤال 1 من 10</div>
+
+    <div class="question-card" id="questionCard">
+      <div id="qLoadingDots" class="loading-dots" style="display:none"><span></span><span></span><span></span></div>
+      <div class="question-text" id="questionText">اضغط لتظهر السؤال ✨</div>
+    </div>
+
+    <div id="typeBadge"></div>
+
+    <div class="skip-info">
+      هو: <span class="skip-hearts" id="p1Hearts">❤️❤️</span>
+      &nbsp;|&nbsp;
+      هي: <span class="skip-hearts" id="p2Hearts">❤️❤️</span>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="btnDone" onclick="markDone()">✅ عملتها!</button>
+      <button class="btn btn-ghost" id="btnSkip" onclick="skipQuestion()">⏭️ تخطي</button>
+      <button class="btn btn-ghost" id="btnRefuse" onclick="markRefuse()" style="border-color:#d4a84355;color:#d4a843">❌ رفض</button>
+    </div>
+
+    <button class="btn" onclick="goTo('s-end')" style="font-size:.85rem;color:#c8405a66;background:none;margin-top:8px">إنهاء اللعبة</button>
+  </div>
+
+  <!-- ══ SCREEN 5: END ══ -->
+  <div class="screen" id="s-end">
+    <div class="end-emoji" id="endEmoji">🏆</div>
+    <div class="end-title" id="endTitle">انتهت اللعبة!</div>
+    <div class="end-sub" id="endSub">ليلة حلوة مليت بالمشاعر 💕</div>
+    <div class="card" style="margin-bottom:24px">
+      <div class="rules-title" style="font-size:1.2rem;margin-bottom:16px">النتيجة النهائية 🎯</div>
+      <div style="display:flex;justify-content:space-around">
+        <div style="text-align:center">
+          <div style="font-size:2.5rem;color:var(--gold)" id="finalScore1">0</div>
+          <div style="color:var(--blush);font-size:.9rem">هو 💙</div>
+        </div>
+        <div style="color:#c8405a66;font-size:2rem;align-self:center">VS</div>
+        <div style="text-align:center">
+          <div style="font-size:2.5rem;color:var(--rose)" id="finalScore2">0</div>
+          <div style="color:var(--blush);font-size:.9rem">هي 💗</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div id="winnerMsg" style="color:white;font-size:1.1rem;text-align:center"></div>
+    </div>
+    <button class="btn btn-primary" onclick="restartGame()" style="margin-bottom:12px">نلعب مرة ثانية 🔄</button>
+    <button class="btn btn-ghost" onclick="goTo('s-intro')">الرئيسية 🏠</button>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ════════════════════════════════════════
+//  STATE
+// ════════════════════════════════════════
+const state = {
+  categories: { romantic: true, bold: true, truth: true, hot: true },
+  rounds: 5,
+  currentPlayer: 1,
+  scores: [0, 0],
+  skips: [2, 2],
+  deck: [],       // [{text, type}]
+  deckIdx: 0,
+  totalQ: 0,
+  isLoading: false,
+  // Prefetch buffer
+  buffer: [],
+  prefetching: false,
+};
+
+// Used questions memory to avoid repetition within a session
+const usedQuestions = new Set();
+
+// ════════════════════════════════════════
+//  HEARTS BG
+// ════════════════════════════════════════
+function spawnHearts() {
+  const bg = document.getElementById('heartsBg');
+  const emojis = ['❤️','💕','💋','🌹','✨','💫','🌙'];
+  setInterval(() => {
+    const h = document.createElement('div');
+    h.className = 'heart-p';
+    h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    h.style.left = Math.random()*100+'vw';
+    h.style.animationDuration = (8+Math.random()*10)+'s';
+    h.style.animationDelay = (Math.random()*2)+'s';
+    h.style.fontSize = (.8+Math.random()*1.2)+'rem';
+    bg.appendChild(h);
+    setTimeout(() => h.remove(), 20000);
+  }, 1800);
+}
+spawnHearts();
+
+// ════════════════════════════════════════
+//  NAVIGATION
+// ════════════════════════════════════════
+function goTo(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function goToSetup() { goTo('s-setup'); }
+
+// ════════════════════════════════════════
+//  SETUP
+// ════════════════════════════════════════
+function toggleCat(cat) {
+  state.categories[cat] = !state.categories[cat];
+  document.getElementById('cat-'+cat).classList.toggle('selected', state.categories[cat]);
+}
+function changeRounds(d) {
+  state.rounds = Math.max(3, Math.min(20, state.rounds + d));
+  document.getElementById('roundsDisplay').textContent = state.rounds;
+}
+
+// ════════════════════════════════════════
+//  AI QUESTION GENERATION
+// ════════════════════════════════════════
+const catLabels = {
+  romantic: 'رومانسية عاطفية — أسئلة تعمّق الحميمية والمشاعر بين الزوجين',
+  bold:     'جريئة ممتعة — تحديات وأسئلة جريئة ومسلية للأزواج',
+  truth:    'اعترافات صادقة — أسئلة تكشف أسرار وأفكار عميقة',
+  hot:      'ساخنة للأزواج — أسئلة حميمة وجريئة للبالغين في علاقة'
+};
+
+async function fetchQuestionsFromAI(categories, count) {
+  const enabledCats = Object.entries(categories).filter(([,v])=>v).map(([k])=>k);
+  const catDescriptions = enabledCats.map(c => `- ${c}: ${catLabels[c]}`).join('\n');
+  
+  const alreadyUsed = usedQuestions.size > 0 
+    ? `\nتجنب تماماً هذه الأسئلة أو ما يشبهها: ${[...usedQuestions].slice(-20).join(' | ')}` 
+    : '';
+
+  const prompt = `أنت مساعد لعبة أسئلة للأزواج البالغين. اكتب ${count} سؤالاً متنوعاً ومبتكراً ومختلفاً تماماً بالعربية.
+
+الفئات المطلوبة:
+${catDescriptions}
+
+القواعد:
+- كل سؤال فريد ومختلف تماماً عن الآخرين
+- الأسئلة باللغة العربية الفصحى أو الدارجة اللطيفة
+- لكل سؤال نوع من: romantic / bold / truth / hot
+- الأسئلة للأزواج والبالغين في علاقة
+- تنوع بين أسئلة وتحديات وأفعال
+${alreadyUsed}
+
+أجب فقط بـ JSON array بهذا الشكل بدون أي نص إضافي:
+[{"text":"نص السؤال مع إيموجي مناسب","type":"romantic"},...]`;
+
+  const response = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 3000,
+      messages: [{ role: 'user', content: prompt }]
+    })
+  });
+
+  if (!response.ok) throw new Error('API error: ' + response.status);
+  const data = await response.json();
+  const raw = data.content.map(b => b.text || '').join('');
+  const clean = raw.replace(/```json|```/g,'').trim();
+  const parsed = JSON.parse(clean);
+  
+  // Register used questions
+  parsed.forEach(q => usedQuestions.add(q.text.substring(0,30)));
+  return parsed;
+}
+
+// ════════════════════════════════════════
+//  START GAME
+// ════════════════════════════════════════
+async function startGame() {
+  const anyCat = Object.values(state.categories).some(v=>v);
+  if (!anyCat) { showToast('اختار فئة واحدة على الأقل! 😅'); return; }
+
+  // Reset state
+  state.scores = [0,0];
+  state.skips = [2,2];
+  state.currentPlayer = 1;
+  state.totalQ = state.rounds * 2;
+  state.deck = [];
+  state.deckIdx = 0;
+  usedQuestions.clear();
+
+  goTo('s-loading');
+
+  try {
+    document.getElementById('loadingStatus').textContent = 'يولّد الذكاء الاصطناعي أسئلتكم الليلة... 🌙';
+    
+    // Fetch first batch (all needed questions + buffer)
+    const needed = state.totalQ;
+    const firstBatch = await fetchQuestionsFromAI(state.categories, needed + 5);
+    state.deck = firstBatch;
+    
+    document.getElementById('loadingStatus').textContent = 'جاهز! يلا نشعلوها 🔥';
+    await sleep(600);
+
+    goTo('s-game');
+    renderQuestion();
+
+    // Prefetch extra buffer in background
+    prefetchMore();
+
+  } catch(e) {
+    console.error(e);
+    // Fallback to local questions
+    showToast('مشكلة في الاتصال، نستخدم أسئلة محلية 📱');
+    state.deck = buildLocalDeck();
+    goTo('s-game');
+    renderQuestion();
+  }
+}
+
+async function prefetchMore() {
+  if (state.prefetching) return;
+  state.prefetching = true;
+  try {
+    const extra = await fetchQuestionsFromAI(state.categories, 15);
+    state.deck.push(...extra);
+  } catch(e) {
+    // silent fail
+  }
+  state.prefetching = false;
+}
+
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+// ════════════════════════════════════════
+//  LOCAL FALLBACK QUESTIONS
+// ════════════════════════════════════════
+function buildLocalDeck() {
+  const local = [
+    {text:"قول لحبيبك/ك جملة من القلب ما قلتهاش من قبل 💕",type:"romantic"},
+    {text:"صف أجمل ذكرى عندك معاه/معاها 🌟",type:"romantic"},
+    {text:"احضن حبيبك/ك لمدة دقيقة كاملة 🤗",type:"dare"},
+    {text:"ما أكثر شي يجنّنك فيه/فيها؟ 🔥",type:"bold"},
+    {text:"أهمس في أذنه/ها بأجرأ شي تتمنى يصير الليلة 🌙",type:"hot"},
+    {text:"ما أكثر لحظة شعرت فيها بالأمان معه/معها؟ 🛡️",type:"truth"},
+    {text:"قبّل حبيبك/ك في المكان اللي يختاره هو/هي 💋",type:"bold"},
+    {text:"اطلب من حبيبك/ك شي دايم تخجل تطلبه 😏",type:"dare"},
+    {text:"ما أكثر مكان على جسمه/ها تحب تلمسه؟ 🌡️",type:"hot"},
+    {text:"متى آخر مرة بكيت بسببه/بسببها؟ 😢",type:"truth"},
+    {text:"كيف تتخيل حياتك بعد 10 سنين معه/معها؟ 🏡",type:"romantic"},
+    {text:"قول 3 أشياء تحبها فيه/فيها 💌",type:"romantic"},
+  ];
+  let d = [...local];
+  while(d.length < state.totalQ) d = [...d, ...local];
+  return d.sort(() => Math.random()-.5);
+}
+
+// ════════════════════════════════════════
+//  RENDER QUESTION
+// ════════════════════════════════════════
+async function renderQuestion() {
+  const total = state.totalQ;
+  const idx = state.deckIdx;
+
+  if (idx >= total) { endGame(); return; }
+
+  // If we're running low, prefetch more
+  if (state.deck.length - idx < 5 && !state.prefetching) prefetchMore();
+
+  // If we've run out of deck
+  if (idx >= state.deck.length) {
+    // Show loading briefly then fetch
+    showQLoading(true);
+    try {
+      const more = await fetchQuestionsFromAI(state.categories, 10);
+      state.deck.push(...more);
+    } catch(e) {
+      state.deck.push(...buildLocalDeck().slice(0,5));
+    }
+    showQLoading(false);
+  }
+
+  // Progress
+  document.getElementById('progressFill').style.width = (idx/total*100)+'%';
+  document.getElementById('qCounter').textContent = `سؤال ${idx+1} من ${total}`;
+
+  // Turn
+  const isP1 = state.currentPlayer === 1;
+  document.getElementById('turnLabel').textContent = isP1 ? 'دور هو 💙' : 'دور هي 💗';
+  document.getElementById('turnEmoji').textContent = isP1 ? '💙' : '💗';
+
+  // Question
+  const q = state.deck[idx];
+  const el = document.getElementById('questionText');
+  el.style.opacity = 0;
+  setTimeout(() => { el.textContent = q.text; el.style.opacity = 1; el.style.transition = 'opacity .5s'; }, 200);
+
+  // Type badge
+  const tb = document.getElementById('typeBadge');
+  const labels = { truth:'💬 اعتراف', dare:'🎯 تحدي', hot:'🔥 ساخن', romantic:'💕 رومانسي', bold:'🎭 جريء' };
+  const cls = { truth:'q-type-badge type-truth', dare:'q-type-badge type-dare', hot:'q-type-badge type-hot', romantic:'q-type-badge type-romantic', bold:'q-type-badge type-dare' };
+  tb.className = cls[q.type] || 'q-type-badge type-dare';
+  tb.textContent = labels[q.type] || '🎯 تحدي';
+
+  // Skips
+  const s1 = state.skips[0], s2 = state.skips[1];
+  document.getElementById('p1Hearts').textContent = s1 > 0 ? '❤️'.repeat(s1) : '🖤🖤';
+  document.getElementById('p2Hearts').textContent = s2 > 0 ? '❤️'.repeat(s2) : '🖤🖤';
+  const p = state.currentPlayer - 1;
+  document.getElementById('btnSkip').disabled = state.skips[p] <= 0;
+  document.getElementById('btnSkip').style.opacity = state.skips[p] <= 0 ? .3 : 1;
+
+  // Scores
+  document.getElementById('score1').textContent = state.scores[0];
+  document.getElementById('score2').textContent = state.scores[1];
+}
+
+function showQLoading(on) {
+  document.getElementById('qLoadingDots').style.display = on ? 'flex' : 'none';
+  document.getElementById('questionText').style.display = on ? 'none' : 'block';
+}
+
+// ════════════════════════════════════════
+//  GAME ACTIONS
+// ════════════════════════════════════════
+function markDone()   { showToast('رائع! ✅ +1 نقطة'); state.scores[state.currentPlayer-1]++; nextTurn(); }
+function markRefuse() { const o=state.currentPlayer===1?0:1; state.scores[o]++; showToast('رفض! الشريك يأخذ نقطة 😏'); nextTurn(); }
+function skipQuestion() {
+  const p = state.currentPlayer-1;
+  if (state.skips[p]<=0) { showToast('خلصت تخطياتك! 😅'); return; }
+  state.skips[p]--;
+  showToast(`تخطي! 🃏 باقيلك ${state.skips[p]}`);
+  nextTurn();
+}
+function nextTurn() {
+  state.deckIdx++;
+  state.currentPlayer = state.currentPlayer===1?2:1;
+  if (state.deckIdx>=state.totalQ) { setTimeout(endGame,600); return; }
+  setTimeout(renderQuestion, 400);
+}
+
+// ════════════════════════════════════════
+//  END GAME
+// ════════════════════════════════════════
+function endGame() {
+  const [s1,s2] = state.scores;
+  document.getElementById('finalScore1').textContent = s1;
+  document.getElementById('finalScore2').textContent = s2;
+  let emoji,title,sub,winner;
+  if (s1===s2) { emoji='💕';title='تعادل عاطفي!';sub='الاثنين فازوا بالحب الليلة 💞';winner='ما في خاسر هنا... الفوز للحب! 💘'; }
+  else if (s1>s2) { emoji='💙';title='هو الفائز!';sub='جريء وشجاع الليلة 🔥';winner=`هو تقدّم بفارق ${s1-s2} نقطة 🏆`; }
+  else { emoji='💗';title='هي الفائزة!';sub='جريئة ورائعة الليلة 🔥';winner=`هي تقدّمت بفارق ${s2-s1} نقطة 🏆`; }
+  document.getElementById('endEmoji').textContent = emoji;
+  document.getElementById('endTitle').textContent = title;
+  document.getElementById('endSub').textContent = sub;
+  document.getElementById('winnerMsg').textContent = winner;
+  goTo('s-end');
+}
+
+function restartGame() { usedQuestions.clear(); goTo('s-setup'); }
+
+// ════════════════════════════════════════
+//  TOAST
+// ════════════════════════════════════════
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+</script>
+</body>
+</html>
